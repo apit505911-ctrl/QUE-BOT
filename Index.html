@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070a">
+<title>QUE BOT - Que Systeam</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #07070a;
+  --surface: rgba(22, 22, 29, 0.88);
+  --border: rgba(255, 255, 255, 0.09);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.28);
+  --purple: #818cf8;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --green: #4ade80;
+  --red: #f87171;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.09), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.09), transparent 35%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; transition: all 0.2s ease; }
+
+header {
+  height: 70px;
+  background: rgba(13, 13, 18, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+  background: linear-gradient(135deg, #fff 30%, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+.btn-nav {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.btn-nav:hover { background: rgba(56, 189, 248, 0.15); border-color: var(--accent); }
+
+.menu-button {
+  display: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.container { max-width: 1120px; margin: auto; padding: 24px 18px; }
+.page { display: none; animation: fadeIn 0.25s ease; }
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero { padding-top: 32px; min-height: 400px; }
+.verified {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 15px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 30px;
+  color: var(--accent);
+  font-size: 12.5px; font-weight: 600;
+  margin-bottom: 20px;
+}
+.dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); }
+
+.typing-title {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.22;
+  min-height: 115px;
+  max-width: 850px;
+  margin-bottom: 14px;
+}
+.cursor { color: var(--accent); animation: blink 0.7s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.description { color: var(--muted); font-size: 15.5px; line-height: 1.75; max-width: 660px; margin-bottom: 24px; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.primary, .secondary { padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+.primary {
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  color: #050508; border: none;
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+.secondary { background: rgba(255, 255, 255, 0.05); color: white; border: 1px solid var(--border); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+.stat-number { font-size: 26px; font-weight: 800; margin-top: 6px; }
+.stat-label { color: var(--muted); font-size: 13px; }
+
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+.card h3 { margin-bottom: 8px; font-size: 17px; }
+.subtitle { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+input, select {
+  display: block; width: 100%;
+  padding: 12px 14px;
+  background: rgba(9, 9, 13, 0.9);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  margin: 10px 0;
+}
+input:focus, select:focus { border-color: var(--accent); }
+
+.action {
+  width: 100%; padding: 13px; border: 0;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  color: #050508; font-weight: 800; border-radius: 10px; margin-top: 8px;
+}
+
+.auth-box { max-width: 420px; margin: 28px auto; }
+.center { text-align: center; }
+.link { color: var(--accent); cursor: pointer; text-align: center; margin-top: 12px; font-size: 13.5px; font-weight: 600; }
+
+.dashboard-layout { display: flex; min-height: calc(100vh - 70px); }
+.sidebar {
+  width: 240px; flex-shrink: 0;
+  background: rgba(13, 13, 18, 0.95);
+  padding: 18px 12px;
+  border-right: 1px solid var(--border);
+}
+.sidebar button {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; background: transparent; border: 0;
+  padding: 11px 14px; text-align: left;
+  color: var(--muted); border-radius: 10px;
+  margin-bottom: 4px; font-weight: 600; font-size: 13.5px;
+}
+.sidebar button.active, .sidebar button:hover { background: rgba(56, 189, 248, 0.12); color: var(--accent); }
+
+.dash-content { flex: 1; min-width: 0; padding: 22px; }
+.dash-page { display: none; }
+.dash-page.active { display: block; animation: fadeIn 0.25s ease; }
+
+.dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.dash-stat { background: var(--surface); padding: 16px; border: 1px solid var(--border); border-radius: 14px; }
+.dash-stat h2 { margin-top: 4px; font-size: 19px; }
+.green { color: var(--green); }
+.red { color: var(--red); }
+
+.result {
+  margin-top: 12px; padding: 13px;
+  background: rgba(9, 9, 13, 0.75);
+  border: 1px solid var(--border); border-radius: 10px;
+  color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere;
+}
+.result.success { border-color: rgba(74, 222, 128, 0.4); color: var(--green); }
+.result.error { border-color: rgba(248, 113, 113, 0.4); color: var(--red); }
+
+.quick-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: #e2e8f0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+.cat-box {
+  background: rgba(9, 9, 13, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.cat-box h4 { color: var(--accent); margin-bottom: 8px; font-size: 13.5px; display: flex; justify-content: space-between; }
+.cmd-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.cmd-tag {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+.cmd-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+.guide-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+.guide-table th, .guide-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 9px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.guide-table th { color: var(--accent); font-size: 12px; text-transform: uppercase; }
+
+.chat-box {
+  background: #0b141a;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  height: 390px;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.msg {
+  max-width: 90%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.msg.user { align-self: flex-end; background: #005c4b; color: #e9edef; }
+.msg.bot { align-self: flex-start; background: #202c33; color: #e9edef; }
+
+.chat-input-row { display: flex; gap: 8px; }
+.chat-input-row input { margin: 0; flex: 1; }
+.chat-input-row button {
+  padding: 0 20px; border-radius: 10px; border: none;
+  background: var(--green); color: #050508; font-weight: 800;
+}
+
+.pairing-box {
+  margin-top: 12px;
+  padding: 14px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+}
+
+footer { text-align: center; color: #64748b; padding: 24px; border-top: 1px solid var(--border); font-size: 13px; }
+
+@media (max-width: 800px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .menu-button { display: block; }
+  .dashboard-layout { display: block; }
+  .sidebar { display: none; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+  .sidebar.show { display: block; }
+  .dash-content { padding: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo" style="cursor:pointer" onclick="showPage('landing')">QUE BOT ✦</div>
+  <div class="nav-actions">
+    <button class="btn-nav" id="headerAuthBtn" onclick="handleHeaderAuth()">Login</button>
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- LANDING -->
+<section class="page active" id="landing">
+<div class="container">
+  <div class="hero">
+    <div class="verified"><span class="dot"></span> QUE SYSTEAM • JADIBOTQUE.COM</div>
+    <h1 class="typing-title"><span id="typingText"></span><span class="cursor">|</span></h1>
+    <p class="description">
+      Panel & mesin simulasi bot WhatsApp dengan <b id="landingCmdCount" style="color:var(--accent)">0</b> perintah lengkap:
+      AI, Animanga, AudioFX, Bot, Downloader, Fun, Game, General, Group Admin, Group Security, Image Tools, Maker, Minigame, Music, Profile, RPG, Search, Sticker, Tools, Waifu & YouTube.
+    </p>
+    <div class="buttons">
+      <button class="primary" onclick="startNow()">Mulai & Buka Panel →</button>
+      <button class="secondary" onclick="quickDemo()">Tes .menu Sekarang</button>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-label">⚡ Total Perintah</div><div class="stat-number" id="statTotalCmd">0</div></div>
+    <div class="stat"><div class="stat-label">📂 Kategori Fitur</div><div class="stat-number" id="statTotalCat">0</div></div>
+    <div class="stat"><div class="stat-label">⏱️ Status Sistem</div><div class="stat-number green">Aktif</div></div>
+    <div class="stat"><div class="stat-label">🌐 Portal</div><div class="stat-number" style="font-size:18px; margin-top:10px">jadibotque.com</div></div>
+  </div>
+</div>
+</section>
+
+<!-- LOGIN -->
+<section class="page" id="login">
+<div class="container">
+  <div class="auth-box card">
+    <div class="logo center">QUE BOT ✦</div>
+    <h2 class="center">Login Que Systeam</h2>
+    <form onsubmit="loginUser(event)">
+      <input id="loginEmail" type="email" placeholder="Email" required>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <label class="subtitle" style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="rememberMe" checked style="width:auto; margin:0"> Simpan sesi login
+      </label>
+      <button class="action" type="submit">LOGIN</button>
+    </form>
+    <p class="link" onclick="showAuth('register')">Belum punya akun? Daftar</p>
+    <p class="link" style="color:var(--muted)" onclick="showPage('landing')">← Beranda</p>
+    <div class="result" id="loginResult">Masukkan akun kamu.</div>
+  </div>
+</div>
+</section>
+
+<!-- REGISTER -->
+<section class="page" id="register">
+<div class="container">
+  <div class="auth-box card">
+    <div class="logo center">QUE BOT ✦</div>
+    <h2 class="center">Daftar Akun Baru</h2>
+    <form onsubmit="registerUser(event)">
+      <input id="regName" type="text" placeholder="Nama lengkap" required>
+      <input id="regEmail" type="email" placeholder="Email" required>
+      <input id="regPassword" type="password" placeholder="Password (min. 6)" minlength="6" required>
+      <input id="regConfirm" type="password" placeholder="Konfirmasi password" minlength="6" required>
+      <button class="action" type="submit">DAFTAR</button>
+    </form>
+    <p class="link" onclick="showAuth('login')">Sudah punya akun? Login</p>
+    <div class="result" id="registerResult">Akun tersimpan otomatis di browser.</div>
+  </div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="page" id="dashboard">
+<div class="dashboard-layout">
+  <nav class="sidebar" id="sidebar">
+    <p class="subtitle" style="padding:8px 14px; font-weight:700; font-size:12px;">QUE SYSTEAM</p>
+    <button class="active" onclick="dashPage('home',this)">🏠 Overview</button>
+    <button onclick="dashPage('tester',this)">💬 Console Perintah</button>
+    <button onclick="dashPage('menu-list',this)">📋 Semua Menu & Kegunaan</button>
+    <button onclick="dashPage('pairing',this)">🔗 Pairing Code</button>
+    <button onclick="dashPage('settings',this)">⚙️ Pengaturan</button>
+    <button style="color:var(--red); margin-top:14px" onclick="logout()">🚪 Logout</button>
+  </nav>
+
+  <div class="dash-content">
+    <!-- HOME -->
+    <div class="dash-page active" id="dash-home">
+      <h2>Dashboard QUE BOT 👋</h2>
+      <p class="subtitle" id="welcomeUser">Selamat datang!</p>
+
+      <div class="dash-grid" style="margin-top:18px">
+        <div class="dash-stat">
+          <p class="subtitle">Total Perintah</p>
+          <h2 class="green" id="dashCmdCount">0</h2>
+        </div>
+        <div class="dash-stat">
+          <p class="subtitle">Aktif (Uptime)</p>
+          <h2 id="dashUptime">0j 0m 0d</h2>
+        </div>
+        <div class="dash-stat">
+          <p class="subtitle">Saldo & RPG</p>
+          <h2 id="dashBalance">Rp 10.000 • Lv.1</h2>
+        </div>
+        <div class="dash-stat">
+          <p class="subtitle">Mode & Prefix</p>
+          <h2 id="dashMode">Public • .</h2>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>🚀 Akses Cepat</h3>
+        <p class="subtitle" style="margin-bottom:12px">Jalankan <b>.menu</b> untuk melihat daftar lengkap Que Systeam atau cek kegunaan tiap kategori.</p>
+        <div class="buttons">
+          <button class="primary" onclick="dashPage('tester'); runBotCommand('.menu')">Jalankan .menu</button>
+          <button class="secondary" onclick="dashPage('menu-list')">Kegunaan Semua Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSOLE PERINTAH -->
+    <div class="dash-page" id="dash-tester">
+      <h2>💬 Console Perintah Bot</h2>
+      <p class="subtitle" style="margin-bottom:10px">Ketik perintah apa saja dari 21 kategori. Perintah bertanda <b>℗</b> menandakan fitur khusus/premium.</p>
+
+      <div class="quick-bar">
+        <button class="chip" onclick="runBotCommand('.menu')">.menu</button>
+        <button class="chip" onclick="runBotCommand('.ping')">.ping</button>
+        <button class="chip" onclick="runBotCommand('.ai halo Que Systeam')">.ai</button>
+        <button class="chip" onclick="runBotCommand('.register')">.register</button>
+        <button class="chip" onclick="runBotCommand('.hunt')">.hunt</button>
+        <button class="chip" onclick="runBotCommand('.daily')">.daily</button>
+        <button class="chip" onclick="runBotCommand('.dadu')">.dadu</button>
+        <button class="chip" onclick="runBotCommand('.calculator 15 * 4 + 10')">.calculator</button>
+        <button class="chip" onclick="runBotCommand('.base64 QueBot2026')">.base64</button>
+        <button class="chip" onclick="runBotCommand('.antilink')">.antilink</button>
+      </div>
+
+      <div class="card">
+        <div class="chat-box" id="chatBox"></div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Contoh: .menu, .tiktok https://..., .brat halo, .waifu" onkeypress="if(event.key==='Enter') sendChatInput()">
+          <button onclick="sendChatInput()">Kirim</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMUA MENU & KEGUNAAN -->
+    <div class="dash-page" id="dash-menu-list">
+      <h2>📋 Semua Menu (<span id="catalogTotal">0</span>) & Kegunaan</h2>
+      <p class="subtitle">Cari perintah atau kategori di bawah. Klik perintah untuk langsung menjalankannya.</p>
+      <input id="cmdSearch" type="text" placeholder="Cari perintah atau kategori (contoh: .ai, .rpg, .tiktok, .sticker, .waifu)..." oninput="renderCatalog(this.value)">
+      <div class="cat-grid" id="catalogGrid"></div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>📖 Ringkasan Kegunaan Tiap Kategori</h3>
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Kategori</th>
+              <th>Kegunaan Utama</th>
+            </tr>
+          </thead>
+          <tbody id="guideTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAIRING -->
+    <div class="dash-page" id="dash-pairing">
+      <h2>🔗 Pairing Code</h2>
+      <div class="card" style="margin-top:16px">
+        <input id="pairPhone" type="tel" placeholder="Nomor WhatsApp (contoh: 628123456789)">
+        <button class="action" onclick="makePairing()">Generate Pairing Code</button>
+        <div id="pairingBoxWrap"></div>
+        <div class="result" id="pairResult">Masukkan nomor diawali 62.</div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="dash-page" id="dash-settings">
+      <h2>⚙️ Pengaturan Bot</h2>
+      <div class="card" style="margin-top:16px">
+        <label class="subtitle">Nama Bot</label>
+        <input id="botName" value="QUE BOT">
+        <label class="subtitle">Mode Bot</label>
+        <select id="botMode">
+          <option value="Public">Public Mode</option>
+          <option value="Self">Self Mode</option>
+          <option value="Group">Group Mode</option>
+        </select>
+        <button class="action" onclick="saveBotSettings()">Simpan Pengaturan</button>
+        <div class="result" id="settingsResult">Tersimpan di browser.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  © 2026 QUE BOT • JADIBOTQUE.COM • CREATE BY QUE BOT
+</footer>
+
+<script>
+const BOT_MENU_DATA = {
+  AI: [
+    ".AI", ".AIChara", ".AIMemory", ".Claude ℗", ".ComfyUI", ".DeepSeek",
+    ".Gemini ℗", ".GPT ℗", ".Imagine ℗", ".JobStatus", ".LLM", ".LLMStats",
+    ".ResetAI", ".Txt2Vid", ".VideoHD"
+  ],
+  ANIMANGA: [
+    ".AniList", ".Anime", ".Samehadaku", ".Otakudesu", ".Kuronime", ".Animasu",
+    ".Sokuja", ".Alqanime", ".Kuramanime", ".AnimeWallpaper", ".BunnyGirl",
+    ".Character", ".Danbooru", ".Husbu", ".JadwalAnime", ".Kitsune", ".Maid",
+    ".Manga", ".Komiku", ".Kiryuu", ".WestManga", ".BacaKomik", ".MyAnimeList",
+    ".Neko", ".SauceNAO", ".Schoolgirl", ".Swimsuit", ".Waifu", ".WhatAnime",
+    ".Zerochan"
+  ],
+  AUDIOFX: [".AudioEffect"],
+  BOT: [
+    ".AnswerCall", ".AutoRead", ".Bot", ".BotInfo", ".BotOfficial",
+    ".BotSettings", ".ChannelPost", ".ClearChat", ".DeleteChat",
+    ".GetPrivacySetting", ".GoStats", ".GroupMode", ".JadiBot", ".ListGroup",
+    ".MsgStats", ".NSFW", ".OrderOTP", ".Pacing", ".RejectCall",
+    ".ResetPassword", ".ScanBot", ".SelfMode", ".SetBotName", ".SetBotOwner",
+    ".SetPP", ".SetPrivacy", ".Stats", ".StatusPost", ".StatusPostTag",
+    ".TrackBot"
+  ],
+  DOWNLOADER: [
+    ".Bilibili", ".CapCut", ".Downloader", ".Facebook", ".GDrive", ".Gist",
+    ".Gofile", ".Instagram", ".MediaFire", ".Minecraft", ".Pastebin",
+    ".PinterestDownloader", ".PixelDrain", ".Pixiv", ".SoundCloud", ".Threads",
+    ".TikTok", ".Douyin", ".Twitter", ".Xiaohongshu"
+  ],
+  FUN: [
+    ".Cek", ".Dadu", ".Debate", ".Fact", ".Koin", ".Meme", ".MostLikely",
+    ".Reaction", ".Roast", ".Ship", ".Suit", ".TruthOrDare", ".WouldYouRather"
+  ],
+  GAME: [
+    ".AsahOtak", ".Badges", ".CakLontong", ".Catur", ".GameLimit", ".GameStats",
+    ".GlobalLeaderboard", ".GroupAchievements", ".GroupCarry", ".GroupCompare",
+    ".GroupContrib", ".GroupMVP", ".GroupStats", ".Leaderboard", ".Math",
+    ".ProfileGame", ".Rival", ".RussianRoulette", ".SambungKata", ".SiapakahAku",
+    ".SusunKata", ".TebakBendera", ".TebakBom", ".TebakGambar", ".TebakIbukota",
+    ".TebakKata", ".TebakLirik", ".TicTacToe", ".UlarTangga", ".Wordle"
+  ],
+  GENERAL: [
+    ".About", ".Ask", ".Balance", ".BalanceHistory", ".BuyPrem",
+    ".CancelPayment", ".CekBenefit", ".Daily", ".Donatur", ".Help", ".Join",
+    ".Limit", ".Menu", ".NSFW", ".Owner", ".Ping", ".Premium", ".Redeem",
+    ".SC", ".Top", ".TopUp"
+  ],
+  GROUP_ADMIN: [
+    ".Add", ".AdminOnly", ".Adzan", ".AntiBug", ".AntiCall", ".AntiHideTag",
+    ".AntiSpam", ".AntiSW", ".AntiTagSW", ".AntiVO", ".Attendance",
+    ".AutoRespon", ".CekBotAdmin", ".CekTanpaGrup", ".Close", ".Cmd",
+    ".DebugPriority", ".Delete", ".Demote", ".Ephemeral", ".GroupID",
+    ".GroupInfo", ".GroupKick", ".GroupPrefix", ".GroupSettings",
+    ".GroupStatus", ".GStats", ".HideTag", ".Info", ".Jockey", ".JoinReq",
+    ".LeaveGroup", ".Left", ".LinkGC", ".ListAktif", ".ListTimezone",
+    ".NSFW", ".Open", ".PinMsg", ".Present", ".Promote", ".Revoke",
+    ".ScheduleGroup", ".SetDesc", ".SetGoodbye", ".SetLang", ".SetPPGC",
+    ".SetSubject", ".SetTheme", ".SetTimezone", ".SetWelcome", ".Sider",
+    ".SimulateGoodbye", ".SimulateWelcome", ".SyncGroup", ".TagAll",
+    ".TopActive", ".UnpinMsg", ".Welcome"
+  ],
+  GROUP_SECURITY: [
+    ".AntiBot", ".AntiKudeta", ".AntiLink", ".AntiMedia", ".AntiNSFWMedia",
+    ".BadWord", ".BanChat", ".BanList", ".BanMember", ".ListBanMember",
+    ".ListMute", ".ListWarning", ".MuteMember", ".ResetWarn", ".UnbanChat",
+    ".UnbanMember", ".UnmuteMember", ".Warn", ".Warnings"
+  ],
+  IMAGE_TOOLS: [
+    ".Berotot ℗", ".Blur", ".Botak ℗", ".CoAscii", ".Color", ".Cosplay ℗",
+    ".Crop", ".Figure ℗", ".Flip", ".GameStyle ℗", ".GantiBaju ℗",
+    ".GantiBG ℗", ".Hitamkan ℗", ".JadiAnime", ".JadiBurik", ".JadiHantu ℗",
+    ".Kondangan ℗", ".Mugshot ℗", ".PasFoto ℗", ".Pixelate", ".Putihkan ℗",
+    ".Realistis ℗", ".RemoveBG ℗", ".Resize", ".Rotate", ".Seragam ℗",
+    ".Smooth ℗", ".Stitch", ".Studio ℗", ".Tua ℗", ".Upscaler ℗", ".Warnai ℗"
+  ],
+  MAKER: [
+    ".ATTP", ".Brat", ".BreakingNews", ".Cover3D", ".Emojimix", ".FakeCall",
+    ".FakeChat", ".FakeNotif", ".IDCard", ".IGNote", ".IGPost", ".IGStory",
+    ".IQC", ".LyricCard", ".Music3D", ".Photobooth", ".Polaroid",
+    ".ProfileCard", ".QC", ".Receiptify", ".ShipCard", ".SMeme", ".Tarot",
+    ".TCGCard", ".TTP", ".Wanted", ".WMP", ".WQ", ".XPost"
+  ],
+  MINIGAME: [
+    ".2048", ".Breakout", ".DinoRun", ".FlappyBird", ".Frogger", ".Galaga",
+    ".Minesweeper", ".MiniGame", ".Pacman", ".Racing", ".Snake", ".Sudoku",
+    ".Tetris"
+  ],
+  MUSIC: [
+    ".Album", ".AmazonMusic ℗", ".Play", ".Play2", ".PlayDownloader",
+    ".Spotify", ".Tidal", ".YouTube", ".YtClip", ".YtMp3", ".YtMp4",
+    ".YtMusic", ".YtMusicSearch", ".YtSearch", ".YtSub", ".YtThumb"
+  ],
+  PROFILE: [
+    ".AFK", ".CekPremium", ".ChangePassword", ".GetPP", ".Level",
+    ".LinkAccount", ".Profile", ".SetAge", ".SetBio", ".SetGender",
+    ".SetName", ".SetPrefix", ".WebLogin"
+  ],
+  RPG: [
+    ".Action", ".Arena", ".Bag", ".Blacksmith", ".Board", ".Bounty",
+    ".BountyHunt", ".Calendar", ".Caravan", ".Class", ".Craft", ".Duel",
+    ".Eat", ".Enchant", ".Enchanters", ".Equip", ".Escort", ".Expedition",
+    ".FillOrder", ".Fishing", ".Gather", ".Guild", ".Herbalism", ".Hunt",
+    ".Inbox", ".LFG", ".Logging", ".Mail", ".Map", ".Mining", ".MyOrders",
+    ".NPCShop", ".Party", ".Patrol", ".Pet", ".Profession", ".Project",
+    ".Quest", ".Raid", ".Register", ".Rename", ".Repair", ".Respec", ".RPG",
+    ".RPGBuy", ".RPGCancel", ".RPGDaily", ".RPGOrder", ".RPGProfile", ".Ruins",
+    ".Salvage", ".Sell", ".SellGear", ".Signal", ".Skinning", ".Stamina",
+    ".Talent", ".Tavern", ".Tournament", ".Travel", ".Upgrade", ".War",
+    ".Wild", ".WorkOrder", ".WorldBoss"
+  ],
+  SEARCH: [
+    ".Google", ".JadwalSholat", ".Lyric", ".Pinterest", ".PinterestVideo",
+    ".Wallhaven", ".YtMusicSearch", ".YtSearch"
+  ],
+  STICKER: [
+    ".DownloadStickerPack", ".FStik", ".GetEXIF", ".LineSticker", ".SigStick",
+    ".Sticker", ".SWm", ".StickerAudio", ".SNoBG", ".Stickerly",
+    ".StickersGG", ".TelegramSticker", ".TelegramStickerV2", ".ToGif",
+    ".ToImage", ".ToVideo"
+  ],
+  TOOLS: [
+    ".Ascii85", ".Atbash", ".B32", ".B64", ".Barcode", ".Base32", ".Base64",
+    ".Base85", ".BestFrame ℗", ".Bin", ".Binary", ".Calculator",
+    ".ChSchedule", ".Compress", ".Cuaca", ".Decode", ".Encode",
+    ".FakeThumbnail", ".Gempa", ".GenerateLRC", ".GetIDCH", ".GetMedia",
+    ".GetMsgID", ".Hex", ".HTML", ".Humming", ".JWT", ".Lang", ".Lens ℗",
+    ".Lorem", ".Lower", ".MediaQuality", ".Morse", ".OCR", ".Oct", ".Octal",
+    ".Pesan", ".PhotoLive", ".QR", ".ReadMore", ".ReadQRIS", ".ReadViewOnce",
+    ".Reverse", ".Romanize ℗", ".Rot13", ".Separate ℗", ".SetQRIS", ".SSWeb",
+    ".Stabilize ℗", ".TestImage", ".ToDocMsg", ".ToMP3", ".ToPDF", ".TopTV",
+    ".Transcribe", ".Translate", ".Trim", ".TTS", ".TTSAI", ".Upload",
+    ".Upper", ".URL", ".WhatMusic", ".WhatsAppStatus"
+  ],
+  WAIFU: [
+    ".AnimeWallpaper", ".BunnyGirl", ".Danbooru", ".Husbu", ".Kitsune",
+    ".Maid", ".Neko", ".Schoolgirl", ".Swimsuit", ".Waifu", ".Zerochan"
+  ],
+  YOUTUBE: [
+    ".Album", ".Play", ".Play2", ".PlayDownloader", ".YouTube", ".YtClip",
+    ".YtMp3", ".YtMp4", ".YtMusic", ".YtMusicSearch", ".YtSearch", ".YtSub",
+    ".YtThumb"
+  ]
+};
+
+const CATEGORY_GUIDES = {
+  AI: "Asisten obrolan AI, karakter, memori percakapan, generate gambar/video, dan status proses (termasuk ℗).",
+  ANIMANGA: "Info/sumber anime & manga, jadwal rilis, karakter, serta pencarian sumber/adegan anime.",
+  AUDIOFX: "Mengubah efek suara audio atau voice note.",
+  BOT: "Kontrol bot, status sistem, multi-session/jadibot, mode akses, dan statistik.",
+  DOWNLOADER: "Mengunduh media/file dari tautan sosial media, forum/paste, dan cloud storage.",
+  FUN: "Permainan acak, kecocokan, fakta, roasting, dan tantangan seru.",
+  GAME: "Kuis tebak-tebakan, asah otak, catur, papan skor, dan permainan strategi/kata.",
+  GENERAL: "Menu utama, bantuan, latensi, saldo/limit, klaim harian, premium, dan informasi portal.",
+  GROUP_ADMIN: "Pengelolaan anggota, izin/promosi, pengaturan grup, pengumuman, dan info grup.",
+  GROUP_SECURITY: "Proteksi grup: anti-link, anti-spam, anti-bot, badword, mute, warn, dan ban.",
+  IMAGE_TOOLS: "Manipulasi foto, filter, crop/resize/rotate, efek gaya/karakter, dan kualitas gambar.",
+  MAKER: "Pembuat kartu/poster teks, chat/notifikasi/panggilan tiruan, dan template kreatif.",
+  MINIGAME: "Koleksi permainan mini klasik & arcade.",
+  MUSIC: "Pencarian lagu, lirik, info album/platform musik, dan unduhan audio/video musik.",
+  PROFILE: "Profil pengguna, level, status AFK, preferensi akun, dan koneksi web.",
+  RPG: "Sistem role-playing: registrasi, berburu/mining/fishing, crafting, inventory, quest, dan pertarungan.",
+  SEARCH: "Pencarian web, jadwal sholat, lirik, cuaca/referensi visual, dan pencarian media.",
+  STICKER: "Pembuatan stiker, konversi gambar/video/GIF, watermark, dan paket stiker.",
+  TOOLS: "Utilitas teks/sandi (Base64, Hex, Morse, Rot13), kalkulator, QR/barcode, terjemahan, dan konversi format.",
+  WAIFU: "Galeri karakter & ilustrasi anime/waifu/husbu.",
+  YOUTUBE: "Pencarian video/musik YouTube, info channel/thumbnail, dan unduhan MP3/MP4/clip."
+};
+
+const START_TIME = Date.now();
+const USERS_KEY = "quebot_users_db";
+const SESSION_KEY = "quebot_active_session";
+const STATE_KEY = "quebot_full_state";
+
+function countAllCommands() {
+  return Object.values(BOT_MENU_DATA).reduce((acc, arr) => acc + arr.length, 0);
+}
+
+function getUptime() {
+  const s = Math.floor((Date.now() - START_TIME) / 1000);
+  return `${Math.floor(s / 3600)}j ${Math.floor((s % 3600) / 60)}m ${s % 60}d`;
+}
+
+function getState() {
+  try {
+    return JSON.parse(localStorage.getItem(STATE_KEY)) || {
+      botName: "QUE BOT",
+      mode: "Public",
+      prefix: ".",
+      balance: 10000,
+      limit: 50,
+      level: 1,
+      exp: 0,
+      rpgRegistered: false,
+      inventory: ["Potion Kecil", "Tiket Event"],
+      warnings: 0,
+      guards: { antilink: false, badword: true, welcome: true, autoread: true }
+    };
+  } catch {
+    return {
+      botName: "QUE BOT", mode: "Public", prefix: ".",
+      balance: 10000, limit: 50, level: 1, exp: 0, rpgRegistered: false,
+      inventory: [], warnings: 0, guards: {}
+    };
+  }
+}
+
+function saveState(st) {
+  localStorage.setItem(STATE_KEY, JSON.stringify(st));
+  syncUI();
+}
+
+function formatMenuOutput(userTag) {
+  const total = countAllCommands();
+  let txt = `https://jadibotque.com\n`;
+  txt += `╭─〔 Que Systeam 〕\n`;
+  txt += `│ Pengguna : ${userTag}\n`;
+  txt += `│ Aktif : ${getUptime()}\n`;
+  txt += `│ Total Perintah : ${total}\n`;
+  txt += `╰──────────\n\n`;
+
+  for (const [cat, cmds] of Object.entries(BOT_MENU_DATA)) {
+    txt += `╭─〔 ${cat} 〕\n`;
+    for (const c of cmds) {
+      txt += `│ ${c}\n`;
+    }
+    txt += `╰──────────\n`;
+  }
+  txt += `> CREATE BY QUE BOT`;
+  return txt;
+}
+
+function runCommandLogic(raw) {
+  const sess = getActiveSession();
+  const userTag = sess ? `@${sess.name}` : "@Pengguna";
+  const st = getState();
+
+  const clean = raw.trim();
+  const parts = clean.split(/\s+/);
+  const cmdKey = (parts[0] || "").toLowerCase();
+  const arg = clean.slice((parts[0] || "").length).trim();
+
+  let foundCat = null;
+  let foundCmd = null;
+  for (const [cat, list] of Object.entries(BOT_MENU_DATA)) {
+    const match = list.find(item => item.split(" ")[0].toLowerCase() === cmdKey);
+    if (match) {
+      foundCat = cat;
+      foundCmd = match;
+      break;
+    }
+  }
+
+  if (cmdKey === ".menu" || cmdKey === ".help") return formatMenuOutput(userTag);
+  if (cmdKey === ".ping") return `⚡ Pong! Aktif: ${getUptime()} | Total Perintah: ${countAllCommands()}`;
+  if (cmdKey === ".owner" || cmdKey === ".sc" || cmdKey === ".about") {
+    return `👑 *${st.botName}*\n• Portal: https://jadibotque.com\n• Sistem: Que Systeam (${countAllCommands()} perintah)`;
+  }
+  if (cmdKey === ".balance" || cmdKey === ".limit" || cmdKey === ".cekpremium") {
+    return `💳 *Info Akun ${userTag}*\n• Saldo: Rp ${st.balance.toLocaleString("id-ID")}\n• Limit: ${st.limit}\n• Level: ${st.level} (${st.exp} EXP)`;
+  }
+  if (cmdKey === ".daily" || cmdKey === ".rpgdaily") {
+    st.balance += 2500;
+    st.limit += 10;
+    st.exp += 25;
+    if (st.exp >= 100) { st.level += 1; st.exp -= 100; }
+    saveState(st);
+    return `🎁 Klaim harian sukses untuk ${userTag}! +Rp 2.500, +10 Limit, +25 EXP.`;
+  }
+  if (cmdKey === ".topup" || cmdKey === ".buyprem") {
+    const amt = parseInt(arg, 10) || 10000;
+    st.balance += amt;
+    saveState(st);
+    return `✅ Saldo ${userTag} bertambah Rp ${amt.toLocaleString("id-ID")} (Total: Rp ${st.balance.toLocaleString("id-ID")}).`;
+  }
+
+  if (cmdKey === ".register") {
+    st.rpgRegistered = true;
+    saveState(st);
+    return `⚔️ Registrasi RPG berhasil untuk ${userTag}! Coba *.hunt*, *.mining*, *.fishing*, atau *.rpgprofile*.`;
+  }
+  if (cmdKey === ".rpg" || cmdKey === ".rpgprofile" || cmdKey === ".profile") {
+    return `🛡️ *Profil ${userTag}*\n• RPG Terdaftar: ${st.rpgRegistered ? "Ya" : "Belum (.register)"}\n• Level: ${st.level} | EXP: ${st.exp}/100\n• Saldo: Rp ${st.balance.toLocaleString("id-ID")}\n• Item: ${st.inventory.join(", ") || "-"}`;
+  }
+  if ([".hunt", ".mining", ".fishing", ".gather", ".logging", ".patrol", ".quest", ".bountyhunt"].includes(cmdKey)) {
+    if (!st.rpgRegistered) return `⚠️ Kamu belum terdaftar RPG. Ketik *.register* dulu ya ${userTag}!`;
+    const rewardCoin = Math.floor(Math.random() * 1500) + 500;
+    const rewardExp = Math.floor(Math.random() * 30) + 15;
+    st.balance += rewardCoin;
+    st.exp += rewardExp;
+    if (st.exp >= 100) { st.level += 1; st.exp -= 100; }
+    saveState(st);
+    return `⚔️ *[RPG ${foundCmd}]* ${userTag} selesai beraksi!\n• Dapat: +Rp ${rewardCoin.toLocaleString("id-ID")} & +${rewardExp} EXP\n• Level sekarang: ${st.level}`;
+  }
+  if (cmdKey === ".bag") {
+    return `🎒 *Tas ${userTag}:* ${st.inventory.length ? st.inventory.join(", ") : "Kosong"}`;
+  }
+
+  if (cmdKey === ".dadu") return `🎲 Dadu jatuh di angka *${Math.floor(Math.random() * 6) + 1}*!`;
+  if (cmdKey === ".koin") return `🪙 Hasil lempar koin: *${Math.random() < 0.5 ? "KEPALA" : "ANGKA"}*`;
+  if (cmdKey === ".suit") {
+    const botPick = ["Batu ✊", "Gunting ✌️", "Kertas 🖐️"][Math.floor(Math.random() * 3)];
+    return `✂️ Bot memilih *${botPick}*! (Pilihanmu: ${arg || "acak"})`;
+  }
+  if (cmdKey === ".ship") {
+    return `💘 Kecocokan *${arg || "Kamu & Dia"}* adalah *${Math.floor(Math.random() * 101)}%*!`;
+  }
+  if (cmdKey === ".fact") {
+    const facts = [
+      "Madu alami tidak mudah basi dalam wadah tertutup rapat.",
+      "Gurita memiliki tiga jantung dan darah berwarna biru.",
+      "Satu hari di Venus lebih lama daripada satu tahun orbitnya."
+    ];
+    return `💡 *Fakta:* ${facts[Math.floor(Math.random() * facts.length)]}`;
+  }
+  if (cmdKey === ".roast") {
+    return `🔥 *Roast untuk ${arg || userTag}:* Kode kamu jalan, tapi komentarnya masih 'TODO: perbaiki nanti' sejak tahun lalu.`;
+  }
+  if (cmdKey === ".calculator" || cmdKey === ".math") {
+    if (!arg || !/^[0-9+\-*/().%\s]+$/.test(arg)) return `🧮 Contoh: *.calculator (25 + 15) * 2*`;
+    try {
+      const val = Function('"use strict";return (' + arg + ')')();
+      return `🧮 *${arg}* = *${val}*`;
+    } catch {
+      return `❌ Format hitungan tidak valid.`;
+    }
+  }
+
+  if (cmdKey === ".antilink" || cmdKey === ".badword" || cmdKey === ".welcome" || cmdKey === ".autoread") {
+    const k = cmdKey.slice(1);
+    st.guards[k] = !st.guards[k];
+    saveState(st);
+    return `🛡️ *${foundCmd}* kini *${st.guards[k] ? "AKTIF (ON)" : "NONAKTIF (OFF)"}*!`;
+  }
+  if (cmdKey === ".warn") {
+    st.warnings += 1;
+    saveState(st);
+    return `⚠️ Peringatan diberikan kepada *${arg || userTag}*. Total warn: *${st.warnings}*`;
+  }
+  if (cmdKey === ".warnings") return `📋 Total peringatan saat ini: *${st.warnings}*`;
+  if (cmdKey === ".resetwarn") {
+    st.warnings = 0;
+    saveState(st);
+    return `♻️ Seluruh peringatan berhasil direset.`;
+  }
+
+  if ([".base64", ".b64", ".encode"].includes(cmdKey)) {
+    if (!arg) return `🔐 Contoh: *.base64 halo dunia*`;
+    return `🔐 Encoded:\n${btoa(unescape(encodeURIComponent(arg)))}`;
+  }
+  if (cmdKey === ".decode") {
+    if (!arg) return `🔓 Contoh: *.decode aGFsbw==*`;
+    try {
+      return `🔓 Decoded:\n${decodeURIComponent(escape(atob(arg)))}`;
+    } catch {
+      return `❌ Input Base64 tidak valid.`;
+    }
+  }
+  if (cmdKey === ".reverse") return arg ? `🔄 ${arg.split("").reverse().join("")}` : `🔄 Contoh: *.reverse quebot*`;
+  if (cmdKey === ".upper") return arg ? `🔠 ${arg.toUpperCase()}` : `🔠 Contoh: *.upper halo*`;
+  if (cmdKey === ".lower") return arg ? `🔡 ${arg.toLowerCase()}` : `🔡 Contoh: *.lower HALO*`;
+  if ([".ai", ".gpt", ".gemini", ".claude", ".deepseek", ".llm", ".ask"].includes(cmdKey)) {
+    if (!arg) return `🤖 Contoh: *${cmdKey} buatkan ide fitur bot WhatsApp*`;
+    return `🤖 *[${foundCmd || cmdKey}]* untuk ${userTag}:\nPertanyaan *"${arg}"* siap diproses.`;
+  }
+
+  if (foundCmd) {
+    const isPrem = foundCmd.includes("℗");
+    return `✅ *[${foundCat}]* *${foundCmd}* ${isPrem ? "(Fitur ℗)" : ""}\n` +
+      `• Pengguna: ${userTag}\n` +
+      `• Parameter: ${arg || "(tanpa argumen)"}\n` +
+      `• Kegunaan: ${CATEGORY_GUIDES[foundCat]}`;
+  }
+
+  return `❓ Perintah *${parts[0]}* tidak ditemukan. Ketik *.menu* untuk melihat semua *${countAllCommands()}* perintah.`;
+}
+
+function getActiveSession() {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || "null");
+  } catch { return null; }
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.getElementById("sidebar").classList.remove("show");
+  document.getElementById("headerAuthBtn").textContent = getActiveSession() ? "Dashboard" : "Login";
+}
+
+function showAuth(type) { showPage(type); }
+function toggleMenu() { document.getElementById("sidebar").classList.toggle("show"); }
+function handleHeaderAuth() { getActiveSession() ? openDashboard() : showAuth("login"); }
+function startNow() { getActiveSession() ? openDashboard() : showAuth("register"); }
+
+function quickDemo() {
+  if (!getActiveSession()) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ name: "User", email: "user@jadibotque.com" }));
+  }
+  openDashboard();
+  dashPage("tester");
+  runBotCommand(".menu");
+}
+
+function dashPage(name, btn) {
+  document.querySelectorAll(".dash-page").forEach(el => el.classList.remove("active"));
+  document.getElementById("dash-" + name).classList.add("active");
+  document.querySelectorAll(".sidebar button").forEach(el => el.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  document.getElementById("sidebar").classList.remove("show");
+  if (name === "menu-list") renderCatalog(document.getElementById("cmdSearch").value || "");
+}
+
+function registerUser(e) {
+  e.preventDefault();
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("regPassword").value;
+  const conf = document.getElementById("regConfirm").value;
+  const res = document.getElementById("registerResult");
+
+  if (pass !== conf) { res.className = "result error"; res.textContent = "Password tidak sama!"; return; }
+  const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+  if (users.some(u => u.email === email)) { res.className = "result error"; res.textContent = "Email sudah terdaftar!"; return; }
+  users.push({ name, email, pass });
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  res.className = "result success"; res.textContent = "Daftar berhasil! Mengalihkan ke login...";
+  document.getElementById("loginEmail").value = email;
+  setTimeout(() => showAuth("login"), 600);
+}
+
+function loginUser(e) {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("loginPassword").value;
+  const rem = document.getElementById("rememberMe").checked;
+  const res = document.getElementById("loginResult");
+
+  const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+  const found = users.find(u => u.email === email && u.pass === pass);
+  if (!found) { res.className = "result error"; res.textContent = "Email atau password salah!"; return; }
+  const sess = { name: found.name, email: found.email };
+  if (rem) localStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+  else sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+  openDashboard();
+}
+
+function logout() {
+  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+  showPage("landing");
+}
+
+function openDashboard() {
+  const sess = getActiveSession();
+  if (!sess) return showAuth("login");
+  document.getElementById("welcomeUser").textContent = `Pengguna aktif: @${sess.name} (${sess.email})`;
+  syncUI();
+  showPage("dashboard");
+}
+
+function syncUI() {
+  const total = countAllCommands();
+  const cats = Object.keys(BOT_MENU_DATA).length;
+  const st = getState();
+
+  document.getElementById("statTotalCmd").textContent = total;
+  document.getElementById("statTotalCat").textContent = cats;
+  document.getElementById("landingCmdCount").textContent = total;
+  document.getElementById("dashCmdCount").textContent = total;
+  document.getElementById("catalogTotal").textContent = total;
+  document.getElementById("dashBalance").textContent = `Rp ${st.balance.toLocaleString("id-ID")} • Lv.${st.level}`;
+  document.getElementById("dashMode").textContent = `${st.mode} • ${st.prefix}`;
+  document.getElementById("botName").value = st.botName;
+  document.getElementById("botMode").value = st.mode;
+}
+
+function appendChat(sender, text) {
+  const box = document.getElementById("chatBox");
+  const div = document.createElement("div");
+  div.className = "msg " + sender;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function runBotCommand(cmdText) {
+  appendChat("user", cmdText);
+  const reply = runCommandLogic(cmdText);
+  setTimeout(() => appendChat("bot", reply), 90);
+}
+
+function sendChatInput() {
+  const inp = document.getElementById("chatInput");
+  const val = inp.value.trim();
+  if (!val) return;
+  inp.value = "";
+  runBotCommand(val);
+}
+
+function renderCatalog(filterText = "") {
+  const q = filterText.trim().toLowerCase();
+  const grid = document.getElementById("catalogGrid");
+  grid.innerHTML = "";
+
+  for (const [cat, cmds] of Object.entries(BOT_MENU_DATA)) {
+    const filtered = q
+      ? cmds.filter(c => c.toLowerCase().includes(q) || cat.toLowerCase().includes(q))
+      : cmds;
+    if (!filtered.length) continue;
+
+    const box = document.createElement("div");
+    box.className = "cat-box";
+    box.innerHTML = `<h4><span>${cat}</span><span>${filtered.length}</span></h4>`;
+    const tags = document.createElement("div");
+    tags.className = "cmd-tags";
+
+    filtered.forEach(c => {
+      const span = document.createElement("span");
+      span.className = "cmd-tag";
+      span.textContent = c;
+      span.title = CATEGORY_GUIDES[cat];
+      span.onclick = () => {
+        const cleanCmd = c.split(" ")[0].toLowerCase();
+        dashPage("tester");
+        runBotCommand(cleanCmd);
+      };
+      tags.appendChild(span);
+    });
+
+    box.appendChild(tags);
+    grid.appendChild(box);
+  }
+
+  const tbody = document.getElementById("guideTableBody");
+  tbody.innerHTML = Object.entries(CATEGORY_GUIDES)
+    .map(([cat, desc]) => `<tr><td><b>${cat}</b></td><td class="subtitle">${desc}</td></tr>`)
+    .join("");
+}
+
+function makePairing() {
+  const phone = document.getElementById("pairPhone").value.trim().replace(/\D/g, "");
+  const res = document.getElementById("pairResult");
+  const boxWrap = document.getElementById("pairingBoxWrap");
+
+  if (!/^62\d{8,13}$/.test(phone)) {
+    boxWrap.innerHTML = "";
+    res.className = "result error";
+    res.textContent = "Masukkan nomor diawali 62 (contoh: 628123456789).";
+    return;
+  }
+
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 8; i++) {
+    if (i === 4) code += "-";
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+
+  boxWrap.innerHTML = `<div class="pairing-box">${code}</div>`;
+  res.className = "result success";
+  res.textContent = `Pairing Code untuk +${phone} berhasil dibuat.`;
+}
+
+function saveBotSettings() {
+  const st = getState();
+  st.botName = document.getElementById("botName").value.trim() || "QUE BOT";
+  st.mode = document.getElementById("botMode").value;
+  saveState(st);
+  const res = document.getElementById("settingsResult");
+  res.className = "result success";
+  res.textContent = "Pengaturan disimpan!";
+}
+
+setInterval(() => {
+  const el = document.getElementById("dashUptime");
+  if (el) el.textContent = getUptime();
+}, 1000);
+
+const heroMsgs = [
+  "Que Systeam • Semua Fitur Siap Pakai",
+  "jadibotque.com • Kelola & Uji Semua Perintah"
+];
+let mI = 0, cI = 0, del = false;
+function typeHero() {
+  const el = document.getElementById("typingText");
+  if (!el) return;
+  el.textContent = heroMsgs[mI].substring(0, cI);
+  if (!del) {
+    if (++cI > heroMsgs[mI].length) { del = true; return setTimeout(typeHero, 1800); }
+  } else {
+    if (--cI < 0) { cI = 0; del = false; mI = (mI + 1) % heroMsgs.length; }
+  }
+  setTimeout(typeHero, del ? 35 : 70);
+}
+
+syncUI();
+typeHero();
+if (getActiveSession()) openDashboard();
+</script>
+</body>
+</html>
